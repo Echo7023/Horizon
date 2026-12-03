@@ -2,8 +2,12 @@ name: Daily Horizon Summary
 
 on:
   schedule:
-    # 18:00 UTC = 02:00 AM Asia/Shanghai (lowest traffic, ample buffer)
-    - cron: '0 18 * * *'
+    # Staggered crons to survive GitHub scheduler delays (avoid top-of-hour).
+    # First firing that actually runs publishes; later ones hit the dedup check and skip.
+    - cron: '47 17 * * *'   # 01:47 Asia/Shanghai
+    - cron: '47 21 * * *'   # 05:47 Asia/Shanghai
+    - cron: '47 23 * * *'   # 07:47 Asia/Shanghai
+    - cron: '47 2 * * *'    # 10:47 Asia/Shanghai (last resort)
   workflow_dispatch:      # Allow manual trigger
 
 jobs:
